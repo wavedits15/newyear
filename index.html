@@ -1,0 +1,819 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little World ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink:#f6cbd9;
+  --rose:#e9a9bf;
+  --lavender:#ded5f4;
+  --cream:#fff8ed;
+  --plum:#72566f;
+  --dark:#493849;
+  --white:#fffdfb;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--cream);
+  color:var(--dark);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+section { padding:85px 8%; position:relative; }
+
+h1,h2,h3 { font-family:'Playfair Display',serif; }
+
+h2 {
+  text-align:center;
+  font-size:clamp(2rem,5vw,3rem);
+  margin-bottom:14px;
+}
+
+.subtitle {
+  text-align:center;
+  font-family:'Caveat',cursive;
+  font-size:1.5rem;
+  margin-bottom:40px;
+  color:var(--plum);
+}
+
+button {
+  border:0;
+  cursor:pointer;
+  font-family:inherit;
+}
+
+.hero {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px 20px;
+  background:
+    radial-gradient(circle at 15% 20%,#fff 0 3%,transparent 20%),
+    linear-gradient(135deg,#f9dce7,#e8def8 55%,#fff0df);
+  overflow:hidden;
+}
+
+.hero h1 {
+  font-size:clamp(3rem,9vw,6.5rem);
+  color:#76516e;
+  line-height:1.1;
+  animation:fadeUp 1.2s ease;
+}
+
+.hero p {
+  font-family:'Caveat',cursive;
+  font-size:clamp(1.5rem,4vw,2.3rem);
+  margin:20px 0;
+}
+
+.hero .small {
+  font-family:'DM Sans',sans-serif;
+  font-size:1rem;
+  max-width:550px;
+}
+
+.primary-btn {
+  background:#a9789b;
+  color:white;
+  padding:15px 27px;
+  border-radius:40px;
+  margin-top:20px;
+  box-shadow:0 8px 20px #9e729744;
+  transition:.3s;
+}
+
+.primary-btn:hover { transform:translateY(-4px) scale(1.04); }
+
+.sticker {
+  position:absolute;
+  font-size:clamp(2rem,4vw,3.5rem);
+  animation:float 4s ease-in-out infinite;
+  user-select:none;
+  pointer-events:none;
+  filter:drop-shadow(0 5px 5px #7b597522);
+}
+
+.s1 { top:12%;left:8%; }
+.s2 { top:20%;right:9%;animation-delay:1s; }
+.s3 { bottom:12%;left:12%;animation-delay:2s; }
+.s4 { bottom:15%;right:12%;animation-delay:.5s; }
+
+@keyframes float {
+  0%,100% { transform:translateY(0) rotate(-5deg); }
+  50% { transform:translateY(-17px) rotate(5deg); }
+}
+
+@keyframes fadeUp {
+  from { opacity:0;transform:translateY(25px); }
+  to { opacity:1;transform:translateY(0); }
+}
+
+.nav {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:#fff9f1eF;
+  backdrop-filter:blur(12px);
+  display:flex;
+  justify-content:center;
+  gap:22px;
+  flex-wrap:wrap;
+  padding:15px 10px;
+  border-bottom:1px solid #efdce5;
+}
+
+.nav a {
+  text-decoration:none;
+  color:var(--plum);
+  font-size:.9rem;
+  font-weight:700;
+}
+
+.nav a:hover { color:#d17a9e; }
+
+.intro {
+  background:#fffaf5;
+  text-align:center;
+}
+
+.love-card {
+  max-width:750px;
+  margin:auto;
+  padding:35px;
+  background:white;
+  border:1px solid #f3dce6;
+  border-radius:25px;
+  box-shadow:0 12px 35px #8b66851a;
+  font-size:1.05rem;
+  line-height:1.9;
+}
+
+.love-card strong { color:#b16c91; }
+
+.gallery {
+  background:linear-gradient(140deg,#fff5f2,#f3eafa);
+}
+
+.photo-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:20px;
+  max-width:1050px;
+  margin:auto;
+}
+
+.photo {
+  height:250px;
+  overflow:hidden;
+  border-radius:18px;
+  background:#eadce7;
+  border:7px solid white;
+  box-shadow:0 8px 20px #5b3e5b1c;
+  cursor:pointer;
+  transition:.4s;
+}
+
+.photo:hover { transform:translateY(-7px) rotate(1deg); }
+
+.photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.polaroids {
+  background:#fff9ef;
+}
+
+.pola-grid {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:28px;
+}
+
+.pola {
+  width:220px;
+  padding:12px 12px 22px;
+  background:white;
+  box-shadow:0 8px 25px #634a5b25;
+  transform:rotate(-3deg);
+  transition:.4s;
+}
+
+.pola:nth-child(even) { transform:rotate(4deg); }
+.pola:hover { transform:rotate(0) translateY(-8px) scale(1.03); }
+
+.pola img {
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  background:#f3e3ec;
+}
+
+.pola p {
+  font-family:'Caveat',cursive;
+  text-align:center;
+  font-size:1.5rem;
+  padding-top:10px;
+}
+
+.videos {
+  background:linear-gradient(135deg,#f2eafa,#fce5ec);
+}
+
+.video-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  max-width:850px;
+  margin:auto;
+}
+
+.video-card {
+  background:white;
+  padding:12px;
+  border-radius:20px;
+  box-shadow:0 8px 25px #74516b1c;
+}
+
+.video-card video {
+  width:100%;
+  border-radius:13px;
+  max-height:400px;
+  background:#eee;
+}
+
+.video-card p {
+  text-align:center;
+  font-family:'Caveat',cursive;
+  font-size:1.4rem;
+  padding:12px 0 5px;
+}
+
+.fights { background:#fff9f2; }
+
+.fight-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:18px;
+  max-width:950px;
+  margin:auto;
+}
+
+.fight {
+  background:#fff;
+  border:1px dashed #e6b8c9;
+  border-radius:18px;
+  padding:23px;
+  text-align:center;
+  transition:.3s;
+}
+
+.fight:hover { transform:translateY(-5px); }
+
+.fight span { font-size:2rem;display:block;margin-bottom:10px; }
+
+.fight h3 { font-size:1.2rem;margin-bottom:8px; }
+
+.fight p { font-size:.9rem;line-height:1.6; }
+
+.games {
+  background:linear-gradient(135deg,#f8e4ee,#e9e3f7);
+}
+
+.game-box {
+  max-width:650px;
+  margin:25px auto;
+  background:white;
+  border-radius:25px;
+  padding:28px;
+  text-align:center;
+  box-shadow:0 10px 30px #785b7b1c;
+}
+
+.game-box h3 { font-size:1.5rem;margin-bottom:12px; }
+
+.game-box p { line-height:1.7; }
+
+.game-btn {
+  background:#a9789b;
+  color:white;
+  padding:11px 20px;
+  border-radius:30px;
+  margin:15px 5px 0;
+}
+
+.game-result {
+  font-family:'Caveat',cursive;
+  font-size:1.5rem;
+  margin-top:15px;
+  color:#a05e85;
+  min-height:35px;
+}
+
+.quiz-options {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin-top:15px;
+}
+
+.quiz-options button {
+  padding:10px 15px;
+  background:#f4e6f1;
+  color:#684d68;
+  border-radius:20px;
+}
+
+.notes {
+  background:#fff9f2;
+}
+
+.notes-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  max-width:1000px;
+  margin:auto;
+}
+
+.note {
+  background:#fce6ef;
+  border-radius:20px;
+  padding:25px;
+  min-height:160px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-family:'Caveat',cursive;
+  font-size:1.5rem;
+  line-height:1.5;
+  transition:.3s;
+}
+
+.note:nth-child(even) { background:#eee7fb; }
+.note:hover { transform:rotate(-2deg) scale(1.03); }
+
+.letter {
+  background:linear-gradient(135deg,#e9def7,#fbe0e9);
+}
+
+.letter-box {
+  max-width:750px;
+  background:#fffdf9;
+  padding:35px;
+  border-radius:25px;
+  margin:auto;
+  line-height:2;
+  font-size:1.05rem;
+  box-shadow:0 12px 35px #72566f1c;
+}
+
+.letter-box .sign {
+  font-family:'Caveat',cursive;
+  font-size:2rem;
+  color:#a7658d;
+  margin-top:20px;
+}
+
+.final {
+  text-align:center;
+  background:#fff8ef;
+  padding:90px 20px;
+}
+
+.final h2 { color:#9d6c91; }
+
+.final p {
+  font-family:'Caveat',cursive;
+  font-size:1.8rem;
+  margin-top:20px;
+}
+
+.footer {
+  text-align:center;
+  padding:25px;
+  background:#e9d9ed;
+  color:#705770;
+  font-size:.85rem;
+}
+
+.lightbox {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#211827eF;
+  justify-content:center;
+  align-items:center;
+  padding:25px;
+}
+
+.lightbox img {
+  max-width:95%;
+  max-height:90vh;
+  object-fit:contain;
+  border:8px solid white;
+  border-radius:12px;
+}
+
+.lightbox button {
+  position:absolute;
+  top:20px;
+  right:25px;
+  background:white;
+  border-radius:50%;
+  width:40px;
+  height:40px;
+  font-size:1.3rem;
+}
+
+.heart {
+  position:fixed;
+  bottom:-30px;
+  z-index:5;
+  pointer-events:none;
+  animation:heartUp 6s linear forwards;
+}
+
+@keyframes heartUp {
+  to { transform:translateY(-110vh) rotate(360deg);opacity:0; }
+}
+
+@media(max-width:600px) {
+  section { padding:65px 6%; }
+  .nav { gap:12px; }
+  .nav a { font-size:.78rem; }
+  .love-card,.letter-box { padding:23px; }
+  .sticker { font-size:2rem; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background music: no visible music section or button -->
+<audio id="bgMusic" autoplay loop>
+  <source src="audio/background.mpeg" type="audio/mpeg">
+</audio>
+
+<header class="hero" id="home">
+  <span class="sticker s1">🐻💗</span>
+  <span class="sticker s2">🐱🎀</span>
+  <span class="sticker s3">🧸💕</span>
+  <span class="sticker s4">🐾💌</span>
+
+  <p>✨ A tiny little surprise for you ✨</p>
+  <h1>Our Little World ♡</h1>
+  <p>Happy New Year, my Buddhu!</p>
+  <p class="small">A whole little corner of the internet, made with love, just for you. 🥹</p>
+  <button class="primary-btn" onclick="document.getElementById('intro').scrollIntoView({behavior:'smooth'})">
+    Open your surprise 💌
+  </button>
+</header>
+
+<nav class="nav">
+  <a href="#intro">Our World</a>
+  <a href="#gallery">Memories</a>
+  <a href="#polaroids">Polaroids</a>
+  <a href="#videos">Videos</a>
+  <a href="#fights">Fights 😂</a>
+  <a href="#games">Games</a>
+  <a href="#notes">Notes</a>
+  <a href="#letter">New Year Letter</a>
+</nav>
+
+<section class="intro" id="intro">
+  <span class="sticker s1">🐻🌷</span>
+  <h2>Welcome to our little world</h2>
+  <p class="subtitle">Where my favourite Buddhu lives ♡</p>
+
+  <div class="love-card">
+    Hellooo, my Buddhu! 🥹💗<br><br>
+    Sooo, I made this little website for you.
+    It has our memories, some silly things, little games,
+    cute surprises and a whole lot of love.<br><br>
+    I hope this new year brings you happiness, peace,
+    success and countless reasons to smile.
+    And I hope we make many more beautiful memories together.
+    <br><br>
+    <strong>Welcome to another year of us! 🎀</strong>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <span class="sticker s2">🐱💞</span>
+  <h2>Our Memory Museum 📸</h2>
+  <p class="subtitle">Little moments that deserve a forever place</p>
+
+  <div class="photo-grid">
+    <div class="photo"><img src="memory_01.jpeg" alt="Memory 1" onclick="openPhoto(this.src)"></div>
+    <div class="photo"><img src="memory_02.jpeg" alt="Memory 2" onclick="openPhoto(this.src)"></div>
+    <div class="photo"><img src="memory_03.jpeg" alt="Memory 3" onclick="openPhoto(this.src)"></div>
+    <div class="photo"><img src="memory_04.jpeg" alt="Memory 4" onclick="openPhoto(this.src)"></div>
+    <div class="photo"><img src="memory_05.jpeg" alt="Memory 5" onclick="openPhoto(this.src)"></div>
+  </div>
+</section>
+
+<section class="polaroids" id="polaroids">
+  <span class="sticker s1">🧸💗</span>
+  <h2>My Favourite Human ♡</h2>
+  <p class="subtitle">A little collection of your pictures</p>
+
+  <div class="pola-grid">
+    <div class="pola">
+      <img src="polaroid_01.jpeg" alt="His photo">
+      <p>My Buddhu ♡</p>
+    </div>
+    <div class="pola">
+      <img src="polaroid_02.jpeg" alt="His photo">
+      <p>Cutiee 🎀</p>
+    </div>
+  </div>
+</section>
+
+<section class="videos" id="videos">
+  <span class="sticker s2">🐻🎥</span>
+  <h2>Little Moving Memories</h2>
+  <p class="subtitle">Because some moments are better in motion</p>
+
+  <div class="video-grid">
+    <div class="video-card">
+      <video controls playsinline preload="metadata">
+        <source src="video_01.mp4" type="video/mp4">
+      </video>
+      <p>A little memory 💗</p>
+    </div>
+    <div class="video-card">
+      <video controls playsinline preload="metadata">
+        <source src="cute_01.mp4" type="video/mp4">
+      </video>
+      <p>One more cute moment 🥹</p>
+    </div>
+  </div>
+</section>
+
+<section class="fights" id="fights">
+  <span class="sticker s1">🐱😾</span>
+  <h2>The Fight Museum 😂</h2>
+  <p class="subtitle">Our award-winning collection of silly arguments</p>
+
+  <div class="fight-grid">
+    <div class="fight">
+      <span>😤</span>
+      <h3>The Late Reply Case</h3>
+      <p>One late reply and suddenly a whole investigation begins.</p>
+    </div>
+    <div class="fight">
+      <span>🙄</span>
+      <h3>The "Nothing" Fight</h3>
+      <p>When someone says nothing but clearly means something.</p>
+    </div>
+    <div class="fight">
+      <span>🥺</span>
+      <h3>The Sorry Competition</h3>
+      <p>Who says sorry first? A very serious competition.</p>
+    </div>
+    <div class="fight">
+      <span>😂</span>
+      <h3>The Silly Argument</h3>
+      <p>We forget the reason but somehow remember the drama.</p>
+    </div>
+  </div>
+</section>
+
+<section class="games" id="games">
+  <span class="sticker s2">🐻🎮</span>
+  <h2>Our Little Game Zone 🎮</h2>
+  <p class="subtitle">Let's see how well you know us, Buddhu!</p>
+
+  <div class="game-box">
+    <h3>1. The Couple Quiz 💗</h3>
+    <p id="quizQuestion">What is your favourite thing about us?</p>
+    <div class="quiz-options" id="quizOptions">
+      <button onclick="quizAnswer('Everything! 🥹')">Everything!</button>
+      <button onclick="quizAnswer('Our silly talks 😂')">Our silly talks</button>
+      <button onclick="quizAnswer('All our memories 💗')">Our memories</button>
+    </div>
+    <div class="game-result" id="quizResult"></div>
+  </div>
+
+  <div class="game-box">
+    <h3>2. Pick a Secret Envelope 💌</h3>
+    <p>Choose one and discover your tiny surprise.</p>
+    <div class="quiz-options">
+      <button onclick="envelope(0)">💌 Pink</button>
+      <button onclick="envelope(1)">💌 Purple</button>
+      <button onclick="envelope(2)">💌 Peach</button>
+    </div>
+    <div class="game-result" id="envelopeResult"></div>
+  </div>
+
+  <div class="game-box">
+    <h3>3. A Little Love Scratch ✨</h3>
+    <p>Tap the button to reveal your message.</p>
+    <button class="game-btn" onclick="revealLove()">Reveal my surprise</button>
+    <div class="game-result" id="scratchResult"></div>
+  </div>
+
+  <div class="game-box">
+    <h3>4. Find the Hidden Hearts 💕</h3>
+    <p>Tap the hearts to collect them!</p>
+    <div class="quiz-options" id="heartGame">
+      <button onclick="collectHeart(this)">🌸</button>
+      <button onclick="collectHeart(this)">💗</button>
+      <button onclick="collectHeart(this)">🐻</button>
+      <button onclick="collectHeart(this)">🎀</button>
+      <button onclick="collectHeart(this)">💌</button>
+    </div>
+    <div class="game-result" id="heartResult">Hearts collected: 0/5</div>
+  </div>
+</section>
+
+<section class="notes" id="notes">
+  <span class="sticker s1">🐱💌</span>
+  <h2>Little Notes for My Buddhu</h2>
+  <p class="subtitle">Tiny reminders, just in case you forget</p>
+
+  <div class="notes-grid">
+    <div class="note">Hey Buddhu, don't forget how special you are to me. 💗</div>
+    <div class="note">I hope you smile a little extra today. 🎀</div>
+    <div class="note">You are one of my favourite parts of life. 🥹</div>
+    <div class="note">Even your silly side is precious to me. 😂</div>
+    <div class="note">I am always cheering for your dreams. ✨</div>
+    <div class="note">More memories, more laughter and more us! 💌</div>
+  </div>
+</section>
+
+<section class="letter" id="letter">
+  <span class="sticker s2">🐻💝</span>
+  <h2>A New Year Letter for You</h2>
+  <p class="subtitle">A little wish from my heart</p>
+
+  <div class="letter-box">
+    My dearest Buddhu, 💗<br><br>
+
+    Happy New Year! Another year is here, and I just want
+    to wish you all the happiness in the world.
+    I hope this year gives you beautiful opportunities,
+    success in everything you work for, good health
+    and lots of peaceful days.<br><br>
+
+    Thank you for being a part of my little world.
+    Thank you for all the laughs, the random talks,
+    the cute moments and even our silly arguments.
+    Every little memory has its own place in my heart.<br><br>
+
+    I don't know exactly what this year has planned for us,
+    but I hope it brings us many reasons to smile,
+    lots of unforgettable moments and a thousand more
+    memories to look back on.<br><br>
+
+    Keep smiling, keep growing and never stop believing
+    in yourself. You deserve so many beautiful things,
+    Buddhu. 🥹<br><br>
+
+    <div class="sign">Happy New Year, my Buddhu! ♡</div>
+  </div>
+</section>
+
+<section class="final">
+  <span class="sticker s1">🐻💕</span>
+  <span class="sticker s2">🐱🎀</span>
+  <h2>Here's to another chapter of us!</h2>
+  <p>New year, new memories, same favourite Buddhu. 💗</p>
+  <p>Love youuu! 🧸</p>
+</section>
+
+<footer class="footer">
+  Made with lots of love, tiny hearts and a little bit of craziness ♡
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closePhoto()">
+  <button onclick="closePhoto()">×</button>
+  <img id="lightboxImage" src="" alt="Enlarged memory">
+</div>
+
+<script>
+/* Background music autoplay attempt */
+const music = document.getElementById("bgMusic");
+music.volume = 0.45;
+
+function startMusic() {
+  music.play().catch(() => {
+    // Browsers may require the visitor's first interaction.
+  });
+}
+
+window.addEventListener("load", startMusic);
+
+document.addEventListener("click", function firstInteraction() {
+  startMusic();
+}, { once: true });
+
+document.addEventListener("touchstart", function firstTouch() {
+  startMusic();
+}, { once: true });
+
+/* Photo lightbox */
+function openPhoto(src) {
+  document.getElementById("lightboxImage").src = src;
+  document.getElementById("lightbox").style.display = "flex";
+}
+
+function closePhoto() {
+  document.getElementById("lightbox").style.display = "none";
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closePhoto();
+});
+
+/* Couple quiz */
+function quizAnswer(answer) {
+  document.getElementById("quizResult").textContent =
+    answer + " Correct answer: all of these, Buddhu! 💗";
+}
+
+/* Secret envelopes */
+const envelopeMessages = [
+  "A big virtual kiss and a thousand hugs! 🥹💗",
+  "You are my favourite notification! 🎀",
+  "A little reminder: you are loved, Buddhu! 💌"
+];
+
+function envelope(index) {
+  document.getElementById("envelopeResult").textContent =
+    envelopeMessages[index];
+}
+
+/* Love reveal */
+function revealLove() {
+  const messages = [
+    "You make ordinary days feel special. 💗",
+    "I am so lucky to have these memories with you. 🥹",
+    "Keep smiling, my favourite Buddhu! 🎀",
+    "Sending you a pocket full of happiness! 🧸"
+  ];
+
+  const random = Math.floor(Math.random() * messages.length);
+  document.getElementById("scratchResult").textContent = messages[random];
+}
+
+/* Hidden heart game */
+let collected = 0;
+
+function collectHeart(button) {
+  if (button.disabled) return;
+
+  button.disabled = true;
+  button.style.opacity = ".35";
+  button.style.cursor = "default";
+  collected++;
+
+  document.getElementById("heartResult").textContent =
+    collected === 5
+      ? "You found all the hearts! You win unlimited love! 💗"
+      : "Hearts collected: " + collected + "/5";
+}
+
+/* Floating hearts */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+
+  const symbols = ["💗","💕","♡","🌸","🎀"];
+  heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (14 + Math.random() * 18) + "px";
+  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 1100);
+</script>
+
+</body>
+</html>
